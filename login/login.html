@@ -17,6 +17,7 @@
     --muted: #5a656d;
     --border: #d3dce2;
     --radius: 8px;
+    --container-max: 1200px;
   }
 
   html { background-color: #1b456f; }
@@ -42,23 +43,31 @@
     flex-shrink: 0;
     background: #1b456f;
     color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 0;
     font-family: Helvetica, Arial, sans-serif;
     font-size: 14px;
     line-height: 21px;
+  }
+  .topbar-inner {
+    position: relative;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px 16px;
   }
   .topbar a { color: #fff; text-decoration: none; }
   .topbar-mail {
     flex: 1;
     min-width: 0;
-    margin-right: 8px;
+    margin-right: 12px;
     position: relative;
     top: .6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .topbar-mail svg { display: inline; vertical-align: baseline; }
+  .topbar-mail svg { display: inline; vertical-align: baseline; margin-right: 6px; }
   .topbar-right {
     margin-left: auto;
     flex-shrink: 0;
@@ -81,10 +90,11 @@
   .topbar-lang svg { display: block; }
 
   .lang-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    min-width: 66%;
+    position: fixed;
+    top: 54px;
+    right: 16px;
+    min-width: 240px;
+    max-width: calc(100vw - 32px);
     background: #fff;
     color: #212529;
     border: 1px solid rgba(0, 0, 0, .12);
@@ -111,6 +121,7 @@
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
   }
+  .lang-item:hover,
   .lang-item:active { background: #f0f2f4; }
   .lang-item .chk { width: 18px; flex-shrink: 0; display: flex; }
   .topbar-divider {
@@ -126,6 +137,7 @@
     position: relative;
     top: 1.9px;
   }
+  .topbar-login:hover { text-decoration: underline; }
 
   .site-header {
     display: flex;
@@ -140,11 +152,18 @@
     justify-content: center;
     align-items: center;
     width: 100%;
+    max-width: var(--container-max);
     text-decoration: none;
   }
+  .brand-logo-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
   .brand-logo {
-    width: 100%;
-    max-height: 110px;
+    width: auto;
+    max-width: 100%;
+    max-height: 92px;
     object-fit: contain;
   }
   .home-link {
@@ -166,7 +185,8 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    padding: 36px 18px 180px;
+    align-items: flex-start;
+    padding: 40px 18px 120px;
   }
   .login-card {
     width: 100%;
@@ -198,6 +218,7 @@
     display: flex;
     align-items: stretch;
     width: 65.5%;
+    min-width: 260px;
     background: #f8f9fa;
     border: 1px solid #d4d4d4;
     border-radius: var(--radius);
@@ -206,6 +227,7 @@
   }
   .input-wrap.is-pass {
     width: 78.5%;
+    min-width: 290px;
     background: #f8f9fa;
   }
   .input-wrap:focus-within {
@@ -238,6 +260,7 @@
     background: var(--accent);
     color: #3f3d1c;
     width: 47px;
+    flex-shrink: 0;
     padding: 0;
     display: flex;
     align-items: center;
@@ -294,8 +317,8 @@
 
   .to-top {
     position: fixed;
-    right: 16px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     width: 42px;
     height: 42px;
     border: 1px solid #fff;
@@ -323,7 +346,7 @@
 
   .cookie-link {
     display: block;
-    margin: 64px auto 0;
+    margin: 56px auto 0;
     padding: 6px;
     border: 0;
     background: transparent;
@@ -335,21 +358,22 @@
     -webkit-tap-highlight-color: transparent;
   }
   .cookie-link:hover { color: var(--text); }
+
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 200;
     background: rgba(0, 0, 0, .5);
     display: none;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: calc(24px + env(safe-area-inset-top, 0px)) 9px calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
     width: 100%;
-    max-width: 500px;
+    max-width: 560px;
     max-height: 100%;
     display: flex;
     flex-direction: column;
@@ -414,17 +438,20 @@
   }
   .modal-ok:hover { background: var(--primary-dark); }
 
-  /* Footer con imagen más grande, más espacio arriba y un poco más separado */
+  /* Footer */
   .site-footer { color: #fff; }
   .footer-main {
     background: #1b456d;
-    padding: 54px 16px 42px;
+    padding: 54px 24px 48px;
     text-align: center;
   }
   .footer-inner {
     width: 100%;
     max-width: 440px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
   .footer-brand {
     display: flex;
@@ -433,19 +460,19 @@
     margin: 0 auto 14px;
   }
   .footer-brand img {
-    width: 205px;
+    width: 190px;
     height: auto;
-    max-height: 205px;
+    max-height: 190px;
     object-fit: contain;
   }
   .footer-about {
     font-size: 16px;
-    line-height: 1.4;
+    line-height: 1.5;
     color: #ffffff;
-    margin: 0 auto 30px;
+    margin: 0 auto;
   }
   .footer-main h2 {
-    font-size: 34px;
+    font-size: 30px;
     line-height: 1.18;
     font-weight: 700;
     color: #a6942a;
@@ -454,7 +481,6 @@
   }
   .footer-links {
     list-style: none;
-    margin-bottom: 30px;
   }
   .footer-links li { margin-bottom: 9px; }
   .footer-links a {
@@ -475,7 +501,6 @@
     gap: 11px;
     font-size: 16px;
     line-height: 1.4;
-    margin-bottom: 32px;
   }
   .footer-mail svg { flex-shrink: 0; }
   .footer-mail a { color: #fff; text-decoration: underline; }
@@ -486,14 +511,16 @@
   }
   .social a {
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     border-radius: 6px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform .15s;
   }
+  .social a:hover { transform: translateY(-2px); }
   .social a::before {
     content: "";
     position: absolute;
@@ -509,17 +536,21 @@
 
   .footer-copy {
     background: #111111;
-    color: #777;
+    color: #9aa2a8;
     text-align: center;
     font-size: 15px;
     line-height: 24px;
-    padding: 20px 20px;
+    padding: 20px;
   }
   .footer-moodle {
     background: #fff;
     color: #000;
-    padding: 20px 28px 28px;
+    padding: 24px 28px 32px;
     font-size: 15px;
+  }
+  .footer-moodle-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
   }
   .footer-moodle p { line-height: 26px; }
   .footer-moodle a { color: #1b456d; text-decoration: underline; display: inline-block; line-height: 26px; }
@@ -527,36 +558,124 @@
   .footer-moodle hr {
     border: 0;
     border-top: 1px solid #dfe1e5;
-    margin: 24px -12px 22px;
+    margin: 24px 0 22px;
+  }
+
+  /* ================= MODO COMPUTADORA (TABLET Y DESKTOP) ================= */
+  @media (min-width: 768px) {
+    .topbar-inner {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 32px 8px 32px;
+    }
+    .lang-menu {
+      right: 32px;
+    }
+    .site-header {
+      padding: 16px 32px 14px;
+    }
+    .brand-logo {
+      max-height: 108px;
+    }
+    main {
+      padding: 56px 32px 96px;
+    }
+    .login-card {
+      max-width: 480px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 44px 36px;
+      box-shadow: 0 10px 30px rgba(27, 69, 109, .06);
+    }
+    .input-wrap,
+    .input-wrap.is-pass {
+      width: 100%;
+    }
+    .cookie-link {
+      margin-top: 36px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .footer-main {
+      padding: 64px 32px 56px;
+      text-align: left;
+    }
+    .footer-inner {
+      max-width: var(--container-max);
+      grid-template-columns: 1.35fr 0.9fr 1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .footer-brand {
+      justify-content: flex-start;
+      margin: 0 0 16px;
+    }
+    .footer-about {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .footer-main h2 {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    .footer-mail {
+      justify-content: flex-start;
+    }
+    .social {
+      justify-content: flex-start;
+      gap: 14px;
+    }
+    .social a {
+      width: 52px;
+      height: 52px;
+    }
+    .footer-moodle {
+      padding: 24px 32px 32px;
+    }
+    .footer-moodle-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-moodle .links {
+      flex-direction: row;
+      gap: 24px;
+      margin-top: 0;
+    }
   }
 </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg>Correo electrónico : nivelacion@uce.edu.ec</div>
-    <div class="topbar-right">
-      <button class="topbar-lang" id="langBtn" type="button" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">
-        <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
-          <rect width="20" height="12" rx="2.3" fill="#fff"/>
-          <rect x="10" y="2" width="8" height="8" fill="#1b456f"/>
-          <path d="M2.9 8.8 5 3.7l2.1 5.1M3.8 7.2h2.5" fill="none" stroke="#1b456f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M14 3.1v1.1M11.4 4.5h5.2M12 5.1l4.1 3.7M15.6 5.1 12 8.8" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg width="8.2" height="4.8" viewBox="0 0 8.2 4.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.6.6 4.1 4.1 7.6.6"/></svg>
-      </button>
-      <span class="topbar-divider"></span>
-      <a class="topbar-login" href="#">Acceder</a>
-    </div>
-    <div class="lang-menu" id="langMenu" role="menu">
-      <button class="lang-item" type="button" role="menuitem"><span class="chk"></span>English (en)</button>
-      <button class="lang-item" type="button" role="menuitem"><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212529" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>Español - Internacional (es)</button>
+    <div class="topbar-inner">
+      <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg>Correo electrónico : nivelacion@uce.edu.ec</div>
+      <div class="topbar-right">
+        <button class="topbar-lang" id="langBtn" type="button" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
+            <rect width="20" height="12" rx="2.3" fill="#fff"/>
+            <rect x="10" y="2" width="8" height="8" fill="#1b456f"/>
+            <path d="M2.9 8.8 5 3.7l2.1 5.1M3.8 7.2h2.5" fill="none" stroke="#1b456f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 3.1v1.1M11.4 4.5h5.2M12 5.1l4.1 3.7M15.6 5.1 12 8.8" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg width="8.2" height="4.8" viewBox="0 0 8.2 4.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.6.6 4.1 4.1 7.6.6"/></svg>
+        </button>
+        <span class="topbar-divider"></span>
+        <a class="topbar-login" href="#">Acceder</a>
+      </div>
+      <div class="lang-menu" id="langMenu" role="menu">
+        <button class="lang-item" type="button" role="menuitem"><span class="chk"></span>English (en)</button>
+        <button class="lang-item" type="button" role="menuitem"><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212529" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>Español - Internacional (es)</button>
+      </div>
     </div>
   </div>
 
   <header class="site-header">
     <div class="brand">
-      <a class="brand" href="#">
+      <a class="brand-logo-link" href="#">
         <img class="brand-logo" src="logo.png" alt="Escudo Universidad Central del Ecuador">
       </a>
       <a class="home-link" href="#">Página Principal</a>
@@ -616,32 +735,39 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-inner">
-        <div class="footer-brand">
-          <img src="logo.png" alt="Escudo Universidad Central del Ecuador">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.png" alt="Escudo Universidad Central del Ecuador">
+          </div>
+          <p class="footer-about">La Nivelación en la Universidad Central del Ecuador es un período de 16 semanas diseñado para nivelar bases académicas, desarrollar hábitos de estudio y fomentar el sentido de pertenencia. Su objetivo es garantizar una transición sólida y exitosa hacia el primer semestre de tu carrera.</p>
         </div>
 
-        <p class="footer-about">La Nivelación en la Universidad Central del Ecuador es un período de 16 semanas diseñado para nivelar bases académicas, desarrollar hábitos de estudio y fomentar el sentido de pertenencia. Su objetivo es garantizar una transición sólida y exitosa hacia el primer semestre de tu carrera.</p>
+        <div>
+          <h2>Información</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.uce.edu.ec/">Sitio Web</a></li>
+            <li><a href="https://siiu.uce.edu.ec/">Sistema de Información Integral</a></li>
+            <li><a href="https://uvirtualenlinea.uce.edu.ec/">Campus en línea</a></li>
+            <li><a href="https://uvirtual.uce.edu.ec/">Campus Presencial</a></li>
+          </ul>
+        </div>
 
-        <h2>Información</h2>
-        <ul class="footer-links">
-          <li><a href="https://www.uce.edu.ec/">Sitio Web</a></li>
-          <li><a href="https://siiu.uce.edu.ec/">Sistema de Información Integral</a></li>
-          <li><a href="https://uvirtualenlinea.uce.edu.ec/">Campus en línea</a></li>
-          <li><a href="https://uvirtual.uce.edu.ec/">Campus Presencial</a></li>
-        </ul>
+        <div>
+          <h2>Contacta</h2>
+          <p class="footer-address">América y Mercadillo</p>
+          <p class="footer-mail">
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="#fff"><path d="M2 0h20a2 2 0 0 1 2 2v.4l-12 7.5L0 2.4V2a2 2 0 0 1 2-2Zm-2 5 11.5 7.2a1 1 0 0 0 1 0L24 5v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5Z"/></svg>
+            <span>Correo electrónico : <a href="mailto:nivelacion@uce.edu.ec">nivelacion@uce.edu.ec</a></span>
+          </p>
+        </div>
 
-        <h2>Contacta</h2>
-        <p class="footer-address">América y Mercadillo</p>
-        <p class="footer-mail">
-          <svg width="24" height="18" viewBox="0 0 24 18" fill="#fff"><path d="M2 0h20a2 2 0 0 1 2 2v.4l-12 7.5L0 2.4V2a2 2 0 0 1 2-2Zm-2 5 11.5 7.2a1 1 0 0 0 1 0L24 5v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5Z"/></svg>
-          <span>Correo electrónico : <a href="mailto:nivelacion@uce.edu.ec">nivelacion@uce.edu.ec</a></span>
-        </p>
-
-        <h2>Síguenos</h2>
-        <div class="social">
-          <a class="tw" href="https://x.com/lacentralec" aria-label="X"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a class="gp" href="https://www.youtube.com/channel/UCBg2ksNwht164otsChyMhRA" aria-label="YouTube"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
-          <a class="fb" href="https://www.facebook.com/lacentralec/" aria-label="Facebook"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg></a>
+        <div>
+          <h2>Síguenos</h2>
+          <div class="social">
+            <a class="tw" href="https://x.com/lacentralec" aria-label="X"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="gp" href="https://www.youtube.com/channel/UCBg2ksNwht164otsChyMhRA" aria-label="YouTube"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+            <a class="fb" href="https://www.facebook.com/lacentralec/" aria-label="Facebook"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg></a>
+          </div>
         </div>
       </div>
     </div>
@@ -649,13 +775,17 @@
     <div class="footer-copy">Copyright © 2017 - Dirección de Tecnologías de la Información</div>
 
     <div class="footer-moodle">
-      <p>Usted no se ha identificado.</p>
-      <div class="links">
-        <a href="#">Resumen de retención de datos</a>
-        <a href="#">Descargar la app para dispositivos móviles</a>
+      <div class="footer-moodle-inner">
+        <div class="footer-moodle-top">
+          <p>Usted no se ha identificado.</p>
+          <div class="links">
+            <a href="#">Resumen de retención de datos</a>
+            <a href="#">Descargar la app para dispositivos móviles</a>
+          </div>
+        </div>
+        <hr>
+        <p>Desarrollado por <a href="#">Moodle</a></p>
       </div>
-      <hr>
-      <p>Desarrollado por <a href="#">Moodle</a></p>
     </div>
   </footer>
 
