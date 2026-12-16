@@ -45,20 +45,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 0;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 14px;
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 21px;
+    font-size: 13px;
+    line-height: 17px;
   }
   .topbar a { color: #fff; text-decoration: none; }
   .topbar-mail {
     flex: 1;
     min-width: 0;
-    margin-right: 8px;
-    position: relative;
-    top: .6px;
+    margin-right: 10px;
   }
-  .topbar-mail svg { display: inline; vertical-align: baseline; }
+  .topbar-mail svg { display: inline; vertical-align: -1px; }
   .topbar-right {
     margin-left: auto;
     flex-shrink: 0;
@@ -70,7 +68,7 @@
     align-items: center;
     gap: 9px;
     padding: 0;
-    margin-right: 16.2px;
+    margin-right: 14px;
     background: transparent;
     border: 0;
     color: #fff;
@@ -115,55 +113,34 @@
   .lang-item .chk { width: 18px; flex-shrink: 0; display: flex; }
   .topbar-divider {
     width: 1px;
-    height: 45.3px;
+    height: 40px;
     background: #d8e4f2;
   }
   .topbar-login {
     font-weight: 400;
     font-size: 16px;
     line-height: 21px;
-    margin-left: 11.9px;
-    position: relative;
-    top: 1.9px;
+    margin-left: 12px;
   }
 
   .site-header {
     display: flex;
     flex-direction: column;
-    padding: 16px 18px 14px;
+    align-items: stretch;
+    padding: 18px 18px 14px;
     border-bottom: 1px solid #e5e9ec;
-    gap: 10px;
+    gap: 12px;
   }
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    display: block;
     text-decoration: none;
-    min-width: 0;
+    max-width: 320px;
   }
-
-  /* Caja que recorta el margen transparente del PNG y amplía el escudo */
+  /* El sello es un logo horizontal: se muestra ancho y con su proporción real */
   .brand-logo {
-    width: 96px;
-    height: 96px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .brand-logo img {
-    width: 210%;
-    height: 210%;
-    object-fit: contain;
-  }
-
-  .brand-name {
-    font-size: 22px;
-    line-height: 1.22;
-    font-weight: 400;
-    color: var(--accent);
-    min-width: 0;
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .home-link {
     align-self: flex-end;
@@ -435,32 +412,14 @@
   }
   .footer-brand {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 10px;
     margin-bottom: 32px;
   }
-  .footer-brand .footer-logo {
-    width: 88px;
-    height: 88px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .footer-brand .footer-logo img {
-    width: 210%;
-    height: 210%;
-    object-fit: contain;
-  }
-  .footer-brand span {
-    max-width: 150px;
-    text-align: left;
-    font-size: 13px;
-    line-height: 1.35;
-    letter-spacing: .6px;
-    color: #a89f3a;
+  .footer-brand img {
+    display: block;
+    width: 220px;
+    max-width: 80%;
+    height: auto;
   }
   .footer-about {
     font-size: 15px;
@@ -546,17 +505,15 @@
   }
 
   @media (max-width: 380px) {
-    .brand-logo { width: 78px; height: 78px; }
-    .brand-name { font-size: 19px; }
-    .footer-brand .footer-logo { width: 74px; height: 74px; }
     h1 { font-size: 31px; }
+    .footer-brand img { width: 180px; }
   }
 </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg>Correo electrónico : nivelacion@uce.edu.ec</div>
+    <div class="topbar-mail"><svg width="13" height="9.6" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg> Correo electrónico : nivelacion@uce.edu.ec</div>
     <div class="topbar-right">
       <button class="topbar-lang" id="langBtn" type="button" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">
         <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
@@ -578,10 +535,7 @@
 
   <header class="site-header">
     <a class="brand" href="#">
-      <span class="brand-logo">
-        <img src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/logo/1795703405/Sello%20UCE%20-%20UV.png" alt="Escudo Universidad Central del Ecuador">
-      </span>
-      <span class="brand-name">Universidad Central del Ecuador</span>
+      <img class="brand-logo" src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/logo/1795703405/Sello%20UCE%20-%20UV.png" alt="Universidad Central del Ecuador">
     </a>
     <a class="home-link" href="#">Página Principal</a>
   </header>
@@ -640,10 +594,7 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
-        <span class="footer-logo">
-          <img src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/footerlogo/1795703405/Sello%20UCE%20-%20UV.png" alt="Escudo Universidad Central del Ecuador">
-        </span>
-        <span>Universidad Central del Ecuador</span>
+        <img src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/footerlogo/1795703405/Sello%20UCE%20-%20UV.png" alt="Universidad Central del Ecuador">
       </div>
 
       <p class="footer-about">La Nivelación en la Universidad Central del Ecuador es un período de 16 semanas diseñado para nivelar bases académicas, desarrollar hábitos de estudio y fomentar el sentido de pertenencia. Su objetivo es garantizar una transición sólida y exitosa hacia el primer semestre de tu carrera.</p>
