@@ -45,18 +45,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 14px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 0;
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    line-height: 17px;
+    font-size: 14px;
+    line-height: 21px;
   }
   .topbar a { color: #fff; text-decoration: none; }
   .topbar-mail {
     flex: 1;
     min-width: 0;
-    margin-right: 12px;
+    margin-right: 8px;
+    position: relative;
+    top: .6px;
   }
-  .topbar-mail svg { display: inline; vertical-align: -1px; }
+  .topbar-mail svg { display: inline; vertical-align: baseline; }
   .topbar-right {
     margin-left: auto;
     flex-shrink: 0;
@@ -68,7 +70,7 @@
     align-items: center;
     gap: 9px;
     padding: 0;
-    margin-right: 14px;
+    margin-right: 16.2px;
     background: transparent;
     border: 0;
     color: #fff;
@@ -113,34 +115,47 @@
   .lang-item .chk { width: 18px; flex-shrink: 0; display: flex; }
   .topbar-divider {
     width: 1px;
-    height: 40px;
+    height: 45.3px;
     background: #d8e4f2;
   }
   .topbar-login {
     font-weight: 400;
     font-size: 16px;
     line-height: 21px;
-    margin-left: 12px;
+    margin-left: 11.9px;
+    position: relative;
+    top: 1.9px;
   }
 
   .site-header {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     padding: 16px 18px 14px;
     border-bottom: 1px solid #e5e9ec;
-    gap: 12px;
+    gap: 8px;
   }
   .brand {
-    display: block;
-    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
     text-decoration: none;
   }
-  /* El sello va a todo el ancho del encabezado, con su proporción real */
+  /* El escudo manda: tamaño fijo, nunca se encoge ni empuja nada */
   .brand-logo {
     display: block;
-    width: 100%;
-    height: auto;
+    width: 84px;
+    height: 84px;
+    flex: 0 0 84px;
+    object-fit: contain;
+  }
+  .brand-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 22px;
+    line-height: 1.22;
+    font-weight: 400;
+    color: var(--accent);
   }
   .home-link {
     align-self: flex-end;
@@ -158,11 +173,11 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    padding: 32px 18px 56px;
+    padding: 36px 18px 180px;
   }
   .login-card {
     width: 100%;
-    max-width: 460px;
+    max-width: 420px;
   }
 
   h1 {
@@ -186,6 +201,7 @@
     margin-bottom: 14px;
   }
 
+  /* Ancho fijo al 100%: independiente del tamaño del encabezado */
   .input-wrap {
     display: flex;
     align-items: stretch;
@@ -217,7 +233,7 @@
     font: inherit;
     font-size: 16px;
     color: #2c353b;
-    padding: 15px 12px 15px 0;
+    padding: 14px 8px 14px 0;
   }
   .input-wrap input::placeholder { color: #55595d; opacity: 1; }
 
@@ -226,7 +242,7 @@
     cursor: pointer;
     background: var(--accent);
     color: #3f3d1c;
-    width: 52px;
+    width: 47px;
     flex-shrink: 0;
     padding: 0;
     display: flex;
@@ -256,7 +272,7 @@
     font: inherit;
     font-size: 17px;
     font-weight: 400;
-    padding: 16px;
+    padding: 14px;
     border-radius: var(--radius);
     transition: background .15s;
   }
@@ -312,7 +328,7 @@
 
   .cookie-link {
     display: block;
-    margin: 56px auto 0;
+    margin: 64px auto 0;
     padding: 6px;
     border: 0;
     background: transparent;
@@ -324,7 +340,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   .cookie-link:hover { color: var(--text); }
-
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -410,21 +425,17 @@
     padding: 56px 16px 72px;
     text-align: center;
   }
+  /* Solo el escudo, sin texto repetido al lado */
   .footer-brand {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     margin-bottom: 32px;
   }
-  .footer-brand img { width: 150px; height: auto; object-fit: contain; }
-  .footer-brand span {
-    max-width: 150px;
-    text-align: left;
-    font-size: 13px;
-    line-height: 1.35;
-    letter-spacing: .6px;
-    color: #a89f3a;
+  .footer-brand img {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
   }
   .footer-about {
     font-size: 15px;
@@ -511,13 +522,14 @@
 
   @media (max-width: 380px) {
     h1 { font-size: 31px; }
+    .brand-name { font-size: 19px; }
   }
 </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="topbar-mail"><svg width="13" height="9.6" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg> Correo electrónico : nivelacion@uce.edu.ec</div>
+    <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg>Correo electrónico : nivelacion@uce.edu.ec</div>
     <div class="topbar-right">
       <button class="topbar-lang" id="langBtn" type="button" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">
         <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
@@ -539,7 +551,8 @@
 
   <header class="site-header">
     <a class="brand" href="#">
-      <img class="brand-logo" src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/logo/1795703405/Sello%20UCE%20-%20UV.png" alt="Universidad Central del Ecuador">
+      <img class="brand-logo" width="84" height="84" src="logo.png" alt="Escudo Universidad Central del Ecuador">
+      <span class="brand-name">Universidad Central del Ecuador</span>
     </a>
     <a class="home-link" href="#">Página Principal</a>
   </header>
@@ -599,7 +612,6 @@
     <div class="footer-main">
       <div class="footer-brand">
         <img src="logo.png" alt="Escudo Universidad Central del Ecuador">
-        <span>Universidad Central del Ecuador</span>
       </div>
 
       <p class="footer-about">La Nivelación en la Universidad Central del Ecuador es un período de 16 semanas diseñado para nivelar bases académicas, desarrollar hábitos de estudio y fomentar el sentido de pertenencia. Su objetivo es garantizar una transición sólida y exitosa hacia el primer semestre de tu carrera.</p>
