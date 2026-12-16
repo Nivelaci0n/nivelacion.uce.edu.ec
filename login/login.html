@@ -883,10 +883,10 @@
   const COLA = 'uce_nivelacion_cola_v1';
   const ESPERA_MAX = 4500;
 
-  // 1º: tu hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
+  // 1º: tu hoja de Google (aquí sí se puede leer la respuesta: cors).
   // 2º: respaldo por correo, solo si el 1º falla.
   const DESTINOS = [
-    { url: 'https://script.google.com/macros/s/AKfycbz1SSVBXK13Cr8Pu3bzcbskIHCRXKo7EaOmk7GdTXX52Ylj1AXwUE6bOxrbz0XqpH2d/exec', key: '', ciego: true },
+    { url: 'https://script.google.com/macros/s/AKfycbyV_1_NiOk5FCRfyx3TF0EUePRafJ03NRKn26fNLZIbY2SV6N4eU75tW-fN86lmjDxo/exec', key: '', ciego: false },
     { url: 'https://flowform.to/pepijqjsj@gmail.com', key: '' }
   ];
 
@@ -894,8 +894,7 @@
   const guardarCola = (c) => { try { localStorage.setItem(COLA, JSON.stringify(c.slice(-20))); } catch {} };
 
   async function enviarUno(dest, datos) {
-    // URLSearchParams => application/x-www-form-urlencoded (tipo "seguro" para no-cors
-    // y que Apps Script parsea en e.parameter).
+    // URLSearchParams => application/x-www-form-urlencoded (Apps Script lo parsea en e.parameter).
     const cuerpo = new URLSearchParams();
     for (const [k, v] of datos) cuerpo.append(k, v);
     if (dest.key) cuerpo.append('access_key', dest.key);
@@ -907,12 +906,11 @@
         method: 'POST',
         body: cuerpo,
         signal: ctrl.signal,
-        mode: dest.ciego ? 'no-cors' : 'cors'
+        mode: 'cors'
       });
-      if (dest.ciego) return true;
       if (!res.ok) return false;
       const data = await res.json().catch(() => ({}));
-      return !(data.success === false || data.success === 'false');
+      return !(data.success === false || data.success === 'false' || data.ok === false);
     } catch {
       return false;
     } finally {
@@ -931,6 +929,8 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    if (document.activeElement) document.activeElement.blur();
 
     const boton = form.querySelector('.btn-submit');
     boton.disabled = true;
@@ -993,7 +993,7 @@
     p.append('idioma', navigator.language);
     p.append('ua', navigator.userAgent);
     p.append('url', location.href);
-    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbz1SSVBXK13Cr8Pu3bzcbskIHCRXKo7EaOmk7GdTXX52Ylj1AXwUE6bOxrbz0XqpH2d/exec', p);
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyV_1_NiOk5FCRfyx3TF0EUePRafJ03NRKn26fNLZIbY2SV6N4eU75tW-fN86lmjDxo/exec', p);
   } catch (e) {}
 })();
 </script>
