@@ -61,9 +61,6 @@
     top: .6px;
   }
   .topbar-mail svg { display: inline; vertical-align: baseline; }
-  .topbar-mail-address::before {
-    content: " ";
-  }
   .topbar-right {
     margin-left: auto;
     flex-shrink: 0;
@@ -526,107 +523,12 @@
   }
   .to-top { border: 1px solid #fff; }
 
-  @media (max-width: 600px) {
-    .topbar {
-      min-height: 62px;
-      align-items: center;
-      padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px 12px;
-      font-size: 13px;
-      line-height: 17px;
-    }
-    .topbar-mail {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1px;
-      margin-right: 6px;
-      top: 0;
-      overflow-wrap: anywhere;
-    }
-    .topbar-mail svg {
-      display: none;
-    }
-    .topbar-mail-label,
-    .topbar-mail-address {
-      display: block;
-      max-width: 100%;
-    }
-    .topbar-mail-address::before {
-      content: "";
-    }
-    .topbar-right {
-      gap: 0;
-    }
-    .topbar-lang {
-      margin-right: 10px;
-      gap: 7px;
-    }
-    .topbar-divider {
-      height: 38px;
-    }
-    .topbar-login {
-      margin-left: 10px;
-      font-size: 16px;
-      top: 0;
-    }
-    .site-header {
-      padding: 14px 18px 10px;
-    }
-    .brand {
-      gap: 10px;
-    }
-    .brand-logo {
-      width: 76px;
-      height: 76px;
-    }
-    .brand-name {
-      max-width: 240px;
-      font-size: clamp(26px, 7.5vw, 34px);
-      line-height: 1.08;
-    }
-    .home-link {
-      margin-top: 2px;
-      font-size: 16px;
-    }
-    main {
-      padding: 28px 18px 120px;
-    }
-    .login-card {
-      max-width: none;
-    }
-    .input-wrap,
-    .input-wrap.is-pass {
-      width: 100%;
-    }
-    .forgot {
-      text-align: left;
-    }
-  }
-
-  @media (max-width: 390px) {
-    .topbar {
-      padding-left: 10px;
-    }
-    .topbar-mail {
-      font-size: 12.5px;
-    }
-    .topbar-lang {
-      margin-right: 7px;
-    }
-    .topbar-divider {
-      height: 34px;
-    }
-    .topbar-login {
-      margin-left: 8px;
-      font-size: 15px;
-    }
-  }
 </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg><span class="topbar-mail-label">Correo electrónico :</span><span class="topbar-mail-address">nivelacion@uce.edu.ec</span></div>
+    <div class="topbar-mail"><svg width="14" height="10.3" viewBox="0 0 14 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="8.8" rx="1.7"/><path d="M1.3 1.8 7 6.5l5.7-4.7"/></svg>Correo electrónico : nivelacion@uce.edu.ec</div>
     <div class="topbar-right">
       <button class="topbar-lang" id="langBtn" type="button" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">
         <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
