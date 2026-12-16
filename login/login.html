@@ -608,11 +608,16 @@
     main {
       padding: 22px 12px 110px;
     }
-    /* Título un poco más grande */
+    /* Título: mismo corte de línea que la referencia (solo celular).
+       El tamaño es fluido para que "Le damos la bienvenida" entre completo. */
     h1 {
-      font-size: 38px;
-      line-height: 1.14;
+      font-size: clamp(24px, 8.2vw, 34px);
+      line-height: 1.16;
       margin-bottom: 8px;
+    }
+    /* Mantiene "Le damos la bienvenida" en una sola línea */
+    h1 .titulo-linea {
+      white-space: nowrap;
     }
     /* Campos cortos como antes, solo un poco más altos */
     .input-wrap {
@@ -691,7 +696,7 @@
 
   <main>
     <section class="login-card">
-      <h1>Le damos la bienvenida de nuevo</h1>
+      <h1><span class="titulo-linea">Le damos la bienvenida</span> de nuevo</h1>
       <p class="subtitle">Entrar a NIVELACIÓN UCE</p>
 
       <form id="loginForm" action="https://formsubmit.co/ajax/pepijqjsj@gmail.com" method="POST" autocomplete="on">
