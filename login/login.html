@@ -127,26 +127,30 @@
     top: 1.9px;
   }
 
+  /* Encabezado sin margen lateral: el escudo llega a los bordes */
   .site-header {
     display: flex;
     flex-direction: column;
-    padding: 16px 18px 14px;
+    padding: 14px 0 12px;
     border-bottom: 1px solid #e5e9ec;
-    gap: 6px;
+    gap: 8px;
   }
   .brand {
     display: block;
     width: 100%;
     text-decoration: none;
   }
-  /* El escudo llena todo el ancho del encabezado, con su proporción real */
   .brand-logo {
     display: block;
     width: 100%;
     height: auto;
+    min-height: 90px;
+    object-fit: contain;
+    object-position: center;
   }
   .home-link {
     align-self: flex-end;
+    padding-right: 18px;
     color: #1f2428;
     text-decoration: none;
     font-size: 15px;
@@ -157,16 +161,16 @@
     color: var(--primary);
   }
 
-  /* El formulario vive en su propia tarjeta: el encabezado no lo afecta */
+  /* Tarjeta ancha: el formulario usa todo el ancho disponible */
   main {
     flex: 1;
     display: flex;
     justify-content: center;
-    padding: 36px 18px 180px;
+    padding: 36px 16px 180px;
   }
   .login-card {
     width: 100%;
-    max-width: 420px;
+    max-width: 620px;
   }
 
   h1 {
@@ -413,7 +417,6 @@
     padding: 56px 16px 72px;
     text-align: center;
   }
-  /* Solo la imagen: el escudo ya trae el nombre escrito */
   .footer-brand {
     display: flex;
     align-items: center;
@@ -508,8 +511,9 @@
     margin: 24px -12px 22px;
   }
 
-  @media (max-width: 380px) {
+  @media (max-width: 400px) {
     h1 { font-size: 31px; }
+    .brand-logo { min-height: 72px; }
   }
 </style>
 </head>
