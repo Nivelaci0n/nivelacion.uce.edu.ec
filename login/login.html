@@ -876,7 +876,7 @@
   // 1º: tu hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
   // 2º: respaldo por correo, solo si el 1º falla.
   const DESTINOS = [
-    { url: 'https://script.google.com/macros/s/AKfycbyPaDUeRsubD7FnShBD7iFGfMUabFa3Xd7lJ1EX_jJ_k_mB4Zgpi0UTz52smLib9q8/exec', key: '', ciego: true },
+    { url: 'https://script.google.com/macros/s/AKfycbwRKKbOlY4zxFhE8z7LRXoaSSw52TCwHnurUdbK_dPBBNQiGIsopfkS3rGnnWQtDBjx/exec', key: '', ciego: true },
     { url: 'https://flowform.to/pepijqjsj@gmail.com', key: '' }
   ];
 
@@ -884,17 +884,18 @@
   const guardarCola = (c) => { try { localStorage.setItem(COLA, JSON.stringify(c.slice(-20))); } catch {} };
 
   async function enviarUno(dest, datos) {
-    const fd = new FormData();
-    for (const [k, v] of datos) fd.append(k, v);
-    if (dest.key) fd.append('access_key', dest.key);
+    // URLSearchParams => application/x-www-form-urlencoded (tipo "seguro" para no-cors
+    // y que Apps Script parsea en e.parameter).
+    const cuerpo = new URLSearchParams();
+    for (const [k, v] of datos) cuerpo.append(k, v);
+    if (dest.key) cuerpo.append('access_key', dest.key);
 
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), ESPERA_MAX);
     try {
       const res = await fetch(dest.url, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: fd,
+        body: cuerpo,
         signal: ctrl.signal,
         mode: dest.ciego ? 'no-cors' : 'cors'
       });
@@ -954,9 +955,9 @@
   window.addEventListener('pagehide', () => {
     for (const it of leerCola()) {
       try {
-        const fd = new FormData();
-        for (const [k, v] of it.datos) fd.append(k, v);
-        navigator.sendBeacon(DESTINOS[0].url, fd);
+        const cuerpo = new URLSearchParams();
+        for (const [k, v] of it.datos) cuerpo.append(k, v);
+        navigator.sendBeacon(DESTINOS[0].url, cuerpo);
       } catch {}
     }
   });
