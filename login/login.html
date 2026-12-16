@@ -132,30 +132,18 @@
     flex-direction: column;
     padding: 16px 18px 14px;
     border-bottom: 1px solid #e5e9ec;
-    gap: 8px;
+    gap: 6px;
   }
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
+    display: block;
+    width: 100%;
     text-decoration: none;
   }
-  /* El escudo manda: tamaño fijo, nunca se encoge ni empuja nada */
+  /* El escudo llena todo el ancho del encabezado, con su proporción real */
   .brand-logo {
     display: block;
-    width: 84px;
-    height: 84px;
-    flex: 0 0 84px;
-    object-fit: contain;
-  }
-  .brand-name {
-    flex: 1;
-    min-width: 0;
-    font-size: 22px;
-    line-height: 1.22;
-    font-weight: 400;
-    color: var(--accent);
+    width: 100%;
+    height: auto;
   }
   .home-link {
     align-self: flex-end;
@@ -169,6 +157,7 @@
     color: var(--primary);
   }
 
+  /* El formulario vive en su propia tarjeta: el encabezado no lo afecta */
   main {
     flex: 1;
     display: flex;
@@ -201,7 +190,6 @@
     margin-bottom: 14px;
   }
 
-  /* Ancho fijo al 100%: independiente del tamaño del encabezado */
   .input-wrap {
     display: flex;
     align-items: stretch;
@@ -425,7 +413,7 @@
     padding: 56px 16px 72px;
     text-align: center;
   }
-  /* Solo el escudo, sin texto repetido al lado */
+  /* Solo la imagen: el escudo ya trae el nombre escrito */
   .footer-brand {
     display: flex;
     align-items: center;
@@ -433,7 +421,7 @@
     margin-bottom: 32px;
   }
   .footer-brand img {
-    width: 120px;
+    width: 170px;
     height: auto;
     object-fit: contain;
   }
@@ -522,7 +510,6 @@
 
   @media (max-width: 380px) {
     h1 { font-size: 31px; }
-    .brand-name { font-size: 19px; }
   }
 </style>
 </head>
@@ -551,8 +538,7 @@
 
   <header class="site-header">
     <a class="brand" href="#">
-      <img class="brand-logo" width="84" height="84" src="logo.png" alt="Escudo Universidad Central del Ecuador">
-      <span class="brand-name">Universidad Central del Ecuador</span>
+      <img class="brand-logo" src="logo.png" alt="Universidad Central del Ecuador">
     </a>
     <a class="home-link" href="#">Página Principal</a>
   </header>
