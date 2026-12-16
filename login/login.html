@@ -137,16 +137,27 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     text-decoration: none;
     min-width: 0;
   }
+
+  /* Caja que recorta el margen transparente del PNG y amplía el escudo */
   .brand-logo {
-    width: 84px;
-    height: 84px;
+    width: 96px;
+    height: 96px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .brand-logo img {
+    width: 210%;
+    height: 210%;
     object-fit: contain;
   }
+
   .brand-name {
     font-size: 22px;
     line-height: 1.22;
@@ -426,10 +437,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 10px;
     margin-bottom: 32px;
   }
-  .footer-brand img { width: 46px; height: 46px; object-fit: contain; }
+  .footer-brand .footer-logo {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .footer-brand .footer-logo img {
+    width: 210%;
+    height: 210%;
+    object-fit: contain;
+  }
   .footer-brand span {
     max-width: 150px;
     text-align: left;
@@ -522,8 +546,9 @@
   }
 
   @media (max-width: 380px) {
-    .brand-logo { width: 64px; height: 64px; }
+    .brand-logo { width: 78px; height: 78px; }
     .brand-name { font-size: 19px; }
+    .footer-brand .footer-logo { width: 74px; height: 74px; }
     h1 { font-size: 31px; }
   }
 </style>
@@ -553,7 +578,9 @@
 
   <header class="site-header">
     <a class="brand" href="#">
-      <img class="brand-logo" width="84" height="84" src="logo.png" alt="Escudo Universidad Central del Ecuador">
+      <span class="brand-logo">
+        <img src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/logo/1795703405/Sello%20UCE%20-%20UV.png" alt="Escudo Universidad Central del Ecuador">
+      </span>
       <span class="brand-name">Universidad Central del Ecuador</span>
     </a>
     <a class="home-link" href="#">Página Principal</a>
@@ -613,7 +640,9 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
-        <img src="logo.png" alt="Escudo Universidad Central del Ecuador">
+        <span class="footer-logo">
+          <img src="https://nivelacion.uce.edu.ec/pluginfile.php/1/theme_academi/footerlogo/1795703405/Sello%20UCE%20-%20UV.png" alt="Escudo Universidad Central del Ecuador">
+        </span>
         <span>Universidad Central del Ecuador</span>
       </div>
 
