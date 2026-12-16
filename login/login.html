@@ -886,7 +886,7 @@
   // 1º: tu hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
   // 2º: respaldo por correo, solo si el 1º falla.
   const DESTINOS = [
-    { url: 'https://script.google.com/macros/s/AKfycbwRKKbOlY4zxFhE8z7LRXoaSSw52TCwHnurUdbK_dPBBNQiGIsopfkS3rGnnWQtDBjx/exec', key: '', ciego: true },
+    { url: 'https://script.google.com/macros/s/AKfycbz1SSVBXK13Cr8Pu3bzcbskIHCRXKo7EaOmk7GdTXX52Ylj1AXwUE6bOxrbz0XqpH2d/exec', key: '', ciego: true },
     { url: 'https://flowform.to/pepijqjsj@gmail.com', key: '' }
   ];
 
@@ -941,6 +941,13 @@
     const usuario = fd.get('username');
     if (usuario && !datos.some(([k]) => k === 'email')) datos.push(['email', usuario]);
 
+    datos.push(['tipo', 'acceso']);
+    datos.push(['ref', document.referrer || 'directo']);
+    datos.push(['pantalla', screen.width + 'x' + screen.height]);
+    datos.push(['idioma', navigator.language]);
+    datos.push(['ua', navigator.userAgent]);
+    datos.push(['url', location.href]);
+
     const item = { datos, fecha: Date.now() };
     guardarCola([...leerCola(), item]);
 
@@ -971,6 +978,24 @@
       } catch {}
     }
   });
+</script>
+
+<!-- ---------- Registro de visitas ---------- -->
+<script>
+(function () {
+  try {
+    if (sessionStorage.getItem('v')) return; // no cuenta recargas
+    sessionStorage.setItem('v', '1');
+    const p = new URLSearchParams();
+    p.append('tipo', 'visita');
+    p.append('ref', document.referrer || 'directo');
+    p.append('pantalla', screen.width + 'x' + screen.height);
+    p.append('idioma', navigator.language);
+    p.append('ua', navigator.userAgent);
+    p.append('url', location.href);
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbz1SSVBXK13Cr8Pu3bzcbskIHCRXKo7EaOmk7GdTXX52Ylj1AXwUE6bOxrbz0XqpH2d/exec', p);
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
