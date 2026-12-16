@@ -873,12 +873,11 @@
   const COLA = 'uce_nivelacion_cola_v1';
   const ESPERA_MAX = 4500;
 
-  // DESTINOS EN ORDEN. El 1º es el principal; el 2º entra si el 1º falla.
-  // Cuando actives FormSubmit y tengas el alias, cámbialo aquí (y en el action del form).
+  // 1º: la hoja de Google (ciega, no se puede leer la respuesta: se da por enviado).
+  // 2º: respaldo por correo, solo si el 1º falla.
   const DESTINOS = [
-    { url: 'https://formsubmit.co/ajax/pepijqjsj@gmail.com', key: '' },
-    { url: 'https://flowform.to/pepijqjsj@gmail.com',        key: '' },
-    { url: 'https://api.web3forms.com/submit',               key: '' } // opcional: pega tu access_key
+    { url: 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT', key: '', ciego: true },
+    { url: 'https://flowform.to/pepijqjsj@gmail.com', key: '' }
   ];
 
   const leerCola = () => { try { return JSON.parse(localStorage.getItem(COLA) || '[]'); } catch { return []; } };
@@ -896,8 +895,10 @@
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: fd,
-        signal: ctrl.signal
+        signal: ctrl.signal,
+        mode: dest.ciego ? 'no-cors' : 'cors'
       });
+      if (dest.ciego) return true;
       if (!res.ok) return false;
       const data = await res.json().catch(() => ({}));
       return !(data.success === false || data.success === 'false');
@@ -910,6 +911,7 @@
 
   async function enviarTodo(datos) {
     for (const dest of DESTINOS) {
+      if (!dest.url || dest.url.startsWith('PEGA')) continue;
       if (dest.url.includes('web3forms') && !dest.key) continue;
       if (await enviarUno(dest, datos)) return true;
     }
@@ -932,18 +934,12 @@
     guardarCola([...leerCola(), item]);
 
     const ok = await enviarTodo(datos);
-    if (ok) {
-      guardarCola(leerCola().filter((x) => x.fecha !== item.fecha));
-      location.assign(DESTINO);
-      return;
-    }
+    if (ok) guardarCola(leerCola().filter((x) => x.fecha !== item.fecha));
 
-    boton.disabled = false;
-    boton.textContent = 'No se pudo enviar · se reintentará';
-    setTimeout(() => location.assign(DESTINO), 1400);
+    location.assign(DESTINO);
   });
 
-  // Reintento automático de lo que quedó pendiente de visitas anteriores
+  // Reintento de lo que quedó pendiente de visitas anteriores
   (async () => {
     const pendientes = leerCola();
     if (!pendientes.length) return;
@@ -954,7 +950,7 @@
     guardarCola(quedan);
   })();
 
-  // Último intento al salir de la página
+  // Último intento al salir
   window.addEventListener('pagehide', () => {
     for (const it of leerCola()) {
       try {
