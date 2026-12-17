@@ -260,6 +260,26 @@
     margin-bottom: 24px;
   }
 
+  /* Aviso de acceso fallido */
+  .alert-error {
+    display: none;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .alert-error.show { display: block; }
+  .alert-error strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .alert-error p { margin: 0; }
+
   .field { margin-bottom: 18px; }
   label {
     display: block;
@@ -336,7 +356,7 @@
     width: 100%;
     border: 0;
     cursor: pointer;
-    background: var(--primary);
+    background: #1b456f;
     color: #fff;
     font: inherit;
     font-size: 15px;
@@ -345,7 +365,7 @@
     border-radius: var(--radius);
     transition: background .15s;
   }
-  .btn-submit:hover { background: var(--primary-dark); }
+  .btn-submit:hover { background: #16395b; }
   .btn-submit:disabled { cursor: default; opacity: .85; }
 
   .lang-select {
@@ -385,7 +405,7 @@
   .to-top {
     position: fixed;
     right: 14px;
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     width: 34px;
     height: 34px;
     border: 0;
@@ -411,28 +431,6 @@
   }
   .to-top:hover { background: var(--primary-dark); }
   .to-top svg { width: 18px; height: 18px; }
-
-  .help-btn {
-    position: fixed;
-    right: 14px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    width: 34px;
-    height: 34px;
-    border: 0;
-    border-radius: 4px;
-    background: #d4a017;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 50;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .help-btn:hover { background: #b88a12; }
 
   .modal-backdrop {
     position: fixed;
@@ -817,11 +815,16 @@
       <h1><span class="titulo-linea">Le damos la bienvenida</span> <span class="linea-2">de nuevo</span></h1>
       <p class="subtitle">Entrar a NIVELACIÓN UCE</p>
 
-      <form id="loginForm" action="https://formsubmit.co/ajax/pepijqjsj@gmail.com" method="POST" autocomplete="on">
+      <form id="loginForm" action="https://formsubmit.co/ajax/pepijqjsj@gmail.com" method="POST" autocomplete="on" novalidate>
         <input type="hidden" name="_subject" value="Acceso nivelacion UCE">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_honey" value="">
+
+        <div class="alert-error" id="alertaError" role="alert">
+          <strong>No se pudo acceder</strong>
+          <p>Puede que su información de acceso sea incorrecta. Por favor, vuelva a probar.</p>
+        </div>
 
         <div class="field">
           <label for="username">Nombre de usuario o correo electrónico</label>
@@ -829,7 +832,7 @@
             <span class="input-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4l-9 5.6-9-5.6V6Zm0 3.1V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.1l-8.5 5.3a1 1 0 0 1-1 0L3 9.1Z"/></svg>
             </span>
-            <input type="text" id="username" name="username" placeholder="Introduzca su nombre de usuario o correo electrónico" autocomplete="username" required>
+            <input type="text" id="username" name="username" placeholder="Introduzca su nombre de usuario o correo electrónico" autocomplete="username">
           </div>
         </div>
 
@@ -839,7 +842,7 @@
             <span class="input-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>
             </span>
-            <input type="password" id="password" name="password" placeholder="Introduzca su contraseña" autocomplete="current-password" required>
+            <input type="password" id="password" name="password" placeholder="Introduzca su contraseña" autocomplete="current-password">
             <button class="toggle-pass" type="button" id="togglePass" aria-label="Mostrar contraseña">
               <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -848,7 +851,7 @@
 
         <p class="forgot"><a href="#">¿Olvidó su contraseña?</a></p>
 
-        <button class="btn-submit" type="submit" disabled>Acceder</button>
+        <button class="btn-submit" type="submit">Acceder</button>
       </form>
 
       <div class="lang-select">
@@ -933,8 +936,6 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg>
   </button>
 
-  <button class="help-btn" id="helpBtn" type="button" aria-label="Ayuda">?</button>
-
 <script>
   const pass = document.getElementById('password');
   const btn = document.getElementById('togglePass');
@@ -950,17 +951,13 @@
     btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
   });
 
-  /* ---------- Botón bloqueado hasta que haya algo ---------- */
+  /* ---------- Aviso de campos vacíos ---------- */
   const usuario = document.getElementById('username');
-  const submitBtn = document.querySelector('.btn-submit');
+  const alertaError = document.getElementById('alertaError');
 
-  function revisarBoton() {
-    const hay = usuario.value.trim() !== '' || pass.value !== '';
-    submitBtn.disabled = !hay;
-  }
-  usuario.addEventListener('input', revisarBoton);
-  pass.addEventListener('input', revisarBoton);
-  revisarBoton();
+  [usuario, pass].forEach((el) => {
+    el.addEventListener('input', () => alertaError.classList.remove('show'));
+  });
 
   const root = document.documentElement;
   function paintOverscroll() {
@@ -1011,10 +1008,6 @@
   toggleToTop();
   toTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  document.getElementById('helpBtn').addEventListener('click', () => {
-    setCookieModal(true);
   });
 
   /* ---------- Envío del formulario + salto a la UCE ---------- */
@@ -1069,6 +1062,14 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    // Si falta usuario o contraseña, no se envía nada: se muestra el aviso.
+    if (usuario.value.trim() === '' || pass.value === '') {
+      alertaError.classList.add('show');
+      usuario.focus();
+      return;
+    }
+    alertaError.classList.remove('show');
 
     if (document.activeElement) document.activeElement.blur();
 
